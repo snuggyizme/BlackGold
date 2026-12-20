@@ -16,5 +16,6 @@ class Mod extends mindustry.mod.Mod {
 	@:overload
 	public override function loadContent() : Void {
 		ModItems.load();
+		ModBlocks.load();
 	}
 }
