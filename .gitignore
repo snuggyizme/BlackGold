@@ -5,3 +5,6 @@ bin/
 
 # idk, do these exist here??!!! 
 *.tmp
+
+# fuck you
+assets/colours.png
