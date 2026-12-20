@@ -1,5 +1,6 @@
 package content;
 
+import blocks.BorePump;
 import mindustry.world.consumers.ConsumeItemFlammable;
 import mindustry.content.Liquids;
 import mindustry.world.draw.DrawLiquidRegion;
@@ -18,6 +19,7 @@ class ModBlocks {
 	public static var kiln: GenericCrafter;
 	public static var concreteMixer: GenericCrafter;
 	public static var steamDynamo: ConsumeGenerator;
+	public static var borePump: BorePump;
 
 	public static inline function secToTick(seconds: Float) : Float {
 		return seconds * 60;
@@ -67,13 +69,11 @@ class ModBlocks {
 		steamDynamo.explosionFireballs = 4;
 		steamDynamo.explosionScorchSize = 3; // Int of doom and despair
 		steamDynamo.explosionShake = 2.0;
-		var turbine = new DrawRegion("-turbine");
-		turbine.rotateSpeed = 10.5;
 		steamDynamo.drawer = new DrawMulti(
 			arc.struct.Seq.with( // The shit mobile
 				new DrawDefault(),
 				new DrawLiquidRegion(),
-				turbine,
+				new DrawRegion("-turbine", 10.5), // oh u can do this
 				new DrawRegion("-cover"),
 			)
 		);
@@ -81,6 +81,17 @@ class ModBlocks {
 			Category.power,
 			BuildVisibility.shown,
 			ItemStack.with(ModItems.iron, 35),
+		);
+
+		borePump = new BorePump("bore-pump");
+		borePump.size = 3;
+		borePump.drawer = new DrawMulti(
+			arc.struct.Seq.with(
+				new DrawDefault(),
+				new DrawRegion("-tower"),
+				new DrawRegion("-turbine", 1.25), // oh u can do this
+				new DrawRegion("-cover"),
+			),
 		);
 	}
 }
