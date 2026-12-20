@@ -1,6 +1,6 @@
 # Change this i guess if u really wanna
 MOD_DIR="$HOME/.steam/debian-installation/steamapps/common/Mindustry/saves/mods"
-NAME="HaxeExampleMod"
+NAME="BlackGold"
 
 echo "---- 1. building"
 mkdir -p bin
