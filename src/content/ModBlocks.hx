@@ -1,5 +1,13 @@
 package content;
 
+import mindustry.content.Liquids;
+import mindustry.world.draw.DrawLiquidRegion;
+import mindustry.world.draw.DrawRegion;
+import mindustry.world.draw.DrawWarmupRegion;
+import mindustry.world.draw.DrawDefault;
+import mindustry.world.draw.DrawMulti;
+import mindustry.world.consumers.ConsumeItemList;
+import mindustry.world.blocks.power.ConsumeGenerator;
 import mindustry.world.meta.BuildVisibility;
 import arc.util.Log;
 import mindustry.type.ItemStack;
@@ -10,6 +18,7 @@ import mindustry.content.Items;
 class ModBlocks {
 	public static var kiln: GenericCrafter;
 	public static var concreteMixer: GenericCrafter;
+	public static var steamDynamo: ConsumeGenerator;
 
 	public static function secToTick(seconds: Float) : Float {
 		return seconds * 60;
@@ -43,6 +52,37 @@ class ModBlocks {
 			Category.crafting,
 			BuildVisibility.shown,
 			ItemStack.with(ModItems.iron, 55),
+		);
+
+		steamDynamo = new ConsumeGenerator("steam-dynamo");
+		steamDynamo.hasItems = true;
+		steamDynamo.hasLiquids = true;
+		steamDynamo.consume(
+			new ConsumeItemList(
+				ModItems.lignite,
+				ModItems.blackCoal,
+			)
+		);
+		steamDynamo.consumeLiquid(Liquids.water, 10);
+		steamDynamo.itemDurationMultipliers.put(ModItems.blackCoal, 1.75);
+		steamDynamo.size = 2;
+		steamDynamo.explosionFireballs = 4;
+		steamDynamo.explosionScorchSize = 3; // Int of doom and despair
+		steamDynamo.explosionShake = 2.0;
+		var turbine = new DrawRegion("-turbine");
+		turbine.rotateSpeed = 10.5;
+		steamDynamo.drawer = new DrawMulti(
+			arc.struct.Seq.with( // The shit mobile
+				new DrawDefault(),
+				new DrawLiquidRegion(),
+				turbine,
+				new DrawRegion("-cover"),
+			)
+		);
+		steamDynamo.requirements(
+			Category.power,
+			BuildVisibility.shown,
+			ItemStack.with(ModItems.iron, 35),
 		);
 	}
 }

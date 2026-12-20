@@ -9,6 +9,8 @@ class ModItems {
 	public static var lime: Item;
 	public static var iron: Item;
 	public static var concrete: Item;
+	public static var lignite: Item;
+	public static var blackCoal: Item;
 
 	public static function load() : Void {
 		Log.info("Black gold - load items");
@@ -24,5 +26,11 @@ class ModItems {
 
 		concrete = new Item("concrete", Color.valueOf("7a7b76")); // nuclear option dynamic soundtrack isnt bad yk (i lied its like peak shit holy fuh)
 		concrete.cost = 1.5;
+
+		lignite = new Item("lignite", Color.valueOf("4d372c")); // my ears hurt
+		lignite.buildable = false;
+
+		blackCoal = new Item("black-coal", Color.valueOf("373737")); // my eye hurts
+		blackCoal.buildable = false;
 	}
 }
