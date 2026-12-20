@@ -1,12 +1,11 @@
 package content;
 
+import mindustry.world.consumers.ConsumeItemFlammable;
 import mindustry.content.Liquids;
 import mindustry.world.draw.DrawLiquidRegion;
 import mindustry.world.draw.DrawRegion;
-import mindustry.world.draw.DrawWarmupRegion;
 import mindustry.world.draw.DrawDefault;
 import mindustry.world.draw.DrawMulti;
-import mindustry.world.consumers.ConsumeItemList;
 import mindustry.world.blocks.power.ConsumeGenerator;
 import mindustry.world.meta.BuildVisibility;
 import arc.util.Log;
@@ -20,8 +19,12 @@ class ModBlocks {
 	public static var concreteMixer: GenericCrafter;
 	public static var steamDynamo: ConsumeGenerator;
 
-	public static function secToTick(seconds: Float) : Float {
+	public static inline function secToTick(seconds: Float) : Float {
 		return seconds * 60;
+	}
+
+	public static inline function tickToSec(ticks: Float) : Float {
+		return ticks / 60;
 	}
 
 	public static function load() : Void {
@@ -57,14 +60,9 @@ class ModBlocks {
 		steamDynamo = new ConsumeGenerator("steam-dynamo");
 		steamDynamo.hasItems = true;
 		steamDynamo.hasLiquids = true;
-		steamDynamo.consume(
-			new ConsumeItemList(
-				ModItems.lignite,
-				ModItems.blackCoal,
-			)
-		);
-		steamDynamo.consumeLiquid(Liquids.water, 10);
-		steamDynamo.itemDurationMultipliers.put(ModItems.blackCoal, 1.75);
+		steamDynamo.consume(new ConsumeItemFlammable());
+		steamDynamo.consumeLiquid(Liquids.water, tickToSec(25.0));
+		steamDynamo.powerProduction = tickToSec(65.0);
 		steamDynamo.size = 2;
 		steamDynamo.explosionFireballs = 4;
 		steamDynamo.explosionScorchSize = 3; // Int of doom and despair

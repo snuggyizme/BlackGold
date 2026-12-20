@@ -29,8 +29,10 @@ class ModItems {
 
 		lignite = new Item("lignite", Color.valueOf("4d372c")); // my ears hurt
 		lignite.buildable = false;
+		lignite.flammability = 1.0;
 
 		blackCoal = new Item("black-coal", Color.valueOf("373737")); // my eye hurts
 		blackCoal.buildable = false;
+		blackCoal.flammability = 1.6;
 	}
 }
