@@ -1,0 +1,7 @@
+# uh no stealing and stuff
+lib/
+# uh no bloat and poopy and stuff
+bin/
+
+# idk, do these exist here??!!! 
+*.tmp

@@ -1,0 +1,8 @@
+displayName: "Example Mod in Haxe"
+name: "haxeExampleMod"
+author: "snuggyizme"
+main: "haxe.root.ExampleMod"
+description: "A Mindustry Haxe mod template"
+version: 1.0.0
+minGameVersion: 160.3
+java: true // Little does he know...

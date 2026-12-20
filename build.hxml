@@ -1,0 +1,7 @@
+-cp src
+--main ExampleMod
+--jvm bin/Mod.jar
+--java-lib-extern lib/Mindustry.jar
+--resource mod.hjson
+--cmd jar uf bin/Mod.jar -C assets .
+--cmd jar uf bin/Mod.jar -C . bundles
