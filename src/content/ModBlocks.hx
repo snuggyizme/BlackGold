@@ -23,7 +23,7 @@ class ModBlocks {
 		kiln.hasItems = true;
 		kiln.consumeItems(new ItemStack(ModItems.limestone, 3));
 		kiln.outputItem = new ItemStack(ModItems.lime, 2);
-		kiln.size = 1;
+		kiln.size = 2;
 		kiln.requirements(
 			Category.crafting,
 			BuildVisibility.shown,
