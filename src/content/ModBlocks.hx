@@ -93,5 +93,13 @@ class ModBlocks {
 				new DrawRegion("-cover"),
 			),
 		);
+		borePump.requirements(
+			Category.production,
+			BuildVisibility.shown,
+			ItemStack.with(
+				ModItems.iron, 95,
+				ModItems.concrete, 250,
+			),
+		);
 	}
 }

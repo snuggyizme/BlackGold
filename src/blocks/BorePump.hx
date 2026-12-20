@@ -20,7 +20,7 @@ class BorePump extends Pump {
 }
 
 private class PumpProvider implements Prov<Building> {
-	public function new(pump: BorePump) {
+	public function new(pump: BorePump) : Void {
 		this.pump = pump;
 	}
 
