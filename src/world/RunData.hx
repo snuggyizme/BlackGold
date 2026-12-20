@@ -1,5 +1,7 @@
 package world;
 
+import arc.math.Mathf;
+
 class RunData {
-	static var noiseSeed: Int;
+	public static var noiseSeed: Int = Mathf.rand.nextInt();
 }

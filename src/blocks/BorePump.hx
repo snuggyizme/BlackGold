@@ -13,6 +13,10 @@ class BorePump extends Pump {
 		buildType = new PumpProvider(this); // RAAAHH IT WORKS
 	}
 
+	public static var boreCycleTime: Float = 60.0 * 5.0; /** in ticks **/
+	public static var boreWaterMultiplier: Float = 10.0;
+	public static var boreBrineMultiplier: Float = 2.00;
+
 	@:overload
 	public override function canPlaceOn(_tile: Tile, _team: Team, _rotation: Int) : Bool {
 		return true; // Not restricted to water
